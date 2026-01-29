@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademicAI - Academic Assistant ChatBot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>AcademicAI</h1>
+                <p class="tagline">Your AI Academic Assistant</p>
+            </div>
+            
+            <button class="new-chat-btn" onclick="startNewChat()">
+                <span>+</span> New Chat
+            </button>
+            
+            <div class="chat-history">
+                <h3>Recent Chats</h3>
+                <div id="chat-list" class="chat-list">
+                    <!-- Chat history items will appear here -->
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="feature-list">
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>📚 Subject Help</li>
+                        <li>💡 Study Tips</li>
+                        <li>✍️ Essay Writing</li>
+                        <li>📊 Problem Solving</li>
+                        <li>🧠 Concept Explanation</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <div class="chat-header">
+                <h2 id="chat-title">Welcome to AcademicAI</h2>
+                <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+            </div>
+
+            <div class="messages-area" id="messages-area">
+                <div class="welcome-message">
+                    <h1>Welcome to AcademicAI</h1>
+                    <p>Your personal AI-powered academic assistant</p>
+                    <div class="quick-actions">
+                        <button onclick="quickPrompt('Explain the theory of relativity')">Physics Help</button>
+                        <button onclick="quickPrompt('Help me write an essay introduction')">Essay Writing</button>
+                        <button onclick="quickPrompt('Solve this math problem')">Math Tutor</button>
+                        <button onclick="quickPrompt('Study tips for exams')">Study Tips</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chat-form" onsubmit="sendMessage(event)">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="user-input" 
+                            placeholder="Ask me anything about your studies..." 
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="send-btn" id="send-btn">
+                            <span>Send</span>
+                        </button>
+                    </div>
+                    <small class="input-help">Press Enter to send or click Send</small>
+                </form>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="settings-modal" id="settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button class="close-btn" onclick="toggleSettings()">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label for="api-key">API Key (OpenAI or OpenRouter):</label>
+                        <input 
+                            type="password" 
+                            id="api-key" 
+                            placeholder="Enter your API key"
+                            value=""
+                        >
+                        <small>Your API key is stored locally and never sent to our servers</small>
+                    </div>
+                    <div class="setting-group">
+                        <label for="ai-model">AI Model:</label>
+                        <select id="ai-model">
+                            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                            <option value="gpt-4">GPT-4</option>
+                            <option value="claude-3-haiku">Claude 3 Haiku</option>
+                            <option value="demo">Demo Mode (No API)</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="theme">Theme:</label>
+                        <select id="theme" onchange="changeTheme()">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <button onclick="clearChat()" class="danger-btn">Clear All Chats</button>
+                    </div>
+                    <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
